@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // [art-theme:start]
+        // [Ark-Theme:start]
         // 动态主题主色（映射到 Art Design Pro CSS 变量，支持实时切换 7 套主题色）
         primary: {
           50: 'rgb(var(--art-primary-50, 242 245 255) / <alpha-value>)',
@@ -48,7 +48,7 @@ export default {
           900: 'rgb(var(--art-dark-900, 17 17 20) / <alpha-value>)',
           950: 'rgb(var(--art-dark-950, 7 7 7) / <alpha-value>)'
         }
-        // [art-theme:end]
+        // [Ark-Theme:end]
       },
       fontFamily: {
         sans: [

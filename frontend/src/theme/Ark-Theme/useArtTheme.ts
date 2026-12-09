@@ -108,7 +108,7 @@ function applyDomAttributes() {
   if (typeof document === 'undefined') return
   const root = document.documentElement
 
-  root.classList.add('art-theme')
+  root.classList.add('Ark-Theme')
   root.setAttribute('data-box-mode', state.boxMode)
   root.setAttribute('data-menu-theme', state.menuTheme)
   root.setAttribute('data-art-density', state.density)

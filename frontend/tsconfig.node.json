@@ -6,5 +6,5 @@
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true
   },
-  "include": ["vite.config.ts", "vite.art-theme-overlay.ts"]
+  "include": ["vite.config.ts", "vite.Ark-Theme-overlay.ts"]
 }

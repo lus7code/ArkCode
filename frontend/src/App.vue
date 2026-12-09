@@ -11,9 +11,9 @@ import { getSetupStatus } from '@/api/setup'
 import { updateFavicon } from '@/utils/branding'
 import { FeatureFlags, isFeatureFlagEnabled } from '@/utils/featureFlags'
 import { resolveSiteBillingMode } from '@/utils/siteBillingMode'
-// [art-theme:start]
-import ArtSettingsDrawer from '@/theme/art-design/ArtSettingsDrawer.vue'
-// [art-theme:end]
+// [Ark-Theme:start]
+import ArtSettingsDrawer from '@/theme/Ark-Theme/ArtSettingsDrawer.vue'
+// [Ark-Theme:end]
 
 const router = useRouter()
 const route = useRoute()
@@ -170,7 +170,7 @@ onMounted(async () => {
   <Toast />
   <AnnouncementPopup />
   <AdminComplianceDialog />
-  <!-- [art-theme:start] -->
+  <!-- [Ark-Theme:start] -->
   <ArtSettingsDrawer />
-  <!-- [art-theme:end] -->
+  <!-- [Ark-Theme:end] -->
 </template>

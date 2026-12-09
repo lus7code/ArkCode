@@ -50,7 +50,7 @@ describe('Art Design Pro theme engine', () => {
     initArtTheme()
     const theme = useArtTheme()
 
-    expect(document.documentElement.classList.contains('art-theme')).toBe(true)
+    expect(document.documentElement.classList.contains('Ark-Theme')).toBe(true)
     expect(document.documentElement.getAttribute('data-box-mode')).toBe('shadow-mode')
 
     theme.setPrimaryColor('#B48DF3')

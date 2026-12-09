@@ -7,9 +7,9 @@ import { useAppStore } from '@/stores/app'
 import { updateFavicon } from '@/utils/branding'
 import { isIOSDevice } from '@/utils/device'
 import './style.css'
-// [art-theme:start]
-import { setupArtTheme } from '@/theme/art-design'
-// [art-theme:end]
+// [Ark-Theme:start]
+import { setupArtTheme } from '@/theme/Ark-Theme'
+// [Ark-Theme:end]
 
 function initIOSViewportZoomFix() {
   // iOS Safari 在输入框字号小于 16px 时聚焦会自动放大页面，且失焦后不会恢复。
@@ -36,9 +36,9 @@ function initThemeClass() {
 async function bootstrap() {
   // Apply theme class globally before app mount to keep all routes consistent.
   initThemeClass()
-  // [art-theme:start]
+  // [Ark-Theme:start]
   setupArtTheme()
-  // [art-theme:end]
+  // [Ark-Theme:end]
   initIOSViewportZoomFix()
 
   const app = createApp(App)

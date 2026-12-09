@@ -1,4 +1,4 @@
-<!-- [art-theme:managed] Delegated to Art Design Pro split-screen AuthLayout -->
+<!-- [Ark-Theme:managed] Delegated to Art Design Pro split-screen AuthLayout -->
 <template>
   <ArtAuthLayout>
     <slot />
@@ -9,5 +9,5 @@
 </template>
 
 <script setup lang="ts">
-import ArtAuthLayout from '@/theme/art-design/ArtAuthLayout.vue'
+import ArtAuthLayout from '@/theme/Ark-Theme/ArtAuthLayout.vue'
 </script>

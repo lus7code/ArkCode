@@ -2,12 +2,12 @@
   <!-- 悬浮快捷入口（无侵入挂载在 App.vue，无需修改上游 Header） -->
   <button
     type="button"
-    class="art-theme-fab print:hidden"
+    class="Ark-Theme-fab print:hidden"
     :title="text.openTitle"
     :aria-label="text.openTitle"
     @click="toggleDrawer"
   >
-    <svg class="art-theme-fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <svg class="Ark-Theme-fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
       <path
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -239,7 +239,7 @@ const text = computed(() =>
     ? {
         openTitle: '外观与主题设置 (Alt+T)',
         title: '主题外观设置',
-        subtitle: 'Art Design Pro 视觉引擎 · 实时生效',
+        subtitle: 'Ark-Theme 视觉引擎 · 实时生效',
         close: '关闭',
         themeMode: '主题风格',
         light: '浅色',
@@ -262,7 +262,7 @@ const text = computed(() =>
     : {
         openTitle: 'Appearance & Theme (Alt+T)',
         title: 'Theme Settings',
-        subtitle: 'Art Design Pro Skin · Live Preview',
+        subtitle: 'Ark-Theme Skin · Live Preview',
         close: 'Close',
         themeMode: 'Theme Mode',
         light: 'Light',
@@ -315,7 +315,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.art-theme-fab {
+.Ark-Theme-fab {
   position: fixed;
   right: 0;
   top: 50%;
@@ -340,19 +340,19 @@ onBeforeUnmount(() => {
     box-shadow 0.2s ease;
 }
 
-.art-theme-fab:hover {
+.Ark-Theme-fab:hover {
   opacity: 1;
   width: 2.75rem;
   box-shadow: -3px 6px 20px rgb(var(--art-primary-500) / 0.45);
 }
 
-.art-theme-fab-icon {
+.Ark-Theme-fab-icon {
   width: 1.15rem;
   height: 1.15rem;
   transition: transform 0.35s ease;
 }
 
-.art-theme-fab:hover .art-theme-fab-icon {
+.Ark-Theme-fab:hover .Ark-Theme-fab-icon {
   transform: rotate(60deg);
 }
 

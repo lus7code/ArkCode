@@ -3,10 +3,10 @@
  * Sub2API - Art Design Pro 主题一键同步 / 校验 / 导出工具
  *
  * 用法：
- *   node tools/art-theme-sync.mjs check [targetProjectRoot]
- *   node tools/art-theme-sync.mjs apply [targetProjectRoot]
- *   node tools/art-theme-sync.mjs export <outputPackDir>
- *   node tools/art-theme-sync.mjs restore [targetProjectRoot]
+ *   node tools/Ark-Theme-sync.mjs check [targetProjectRoot]
+ *   node tools/Ark-Theme-sync.mjs apply [targetProjectRoot]
+ *   node tools/Ark-Theme-sync.mjs export <outputPackDir>
+ *   node tools/Ark-Theme-sync.mjs restore [targetProjectRoot]
  *
  * 零第三方依赖，纯 Node.js ESM，既可用于 Git 双分支合并后检查，
  * 也可在下载官方新版源码压缩包解压后一条命令无损重套皮肤。
@@ -50,7 +50,7 @@ const REQUIRED_THEME_FILES = [
   'overrides/StatCard.vue'
 ]
 
-const AUTH_LAYOUT_WRAPPER = `<!-- [art-theme:managed] Delegated to Art Design Pro split-screen AuthLayout -->
+const AUTH_LAYOUT_WRAPPER = `<!-- [Ark-Theme:managed] Delegated to Art Design Pro split-screen AuthLayout -->
 <template>
   <ArtAuthLayout>
     <slot />
@@ -61,7 +61,7 @@ const AUTH_LAYOUT_WRAPPER = `<!-- [art-theme:managed] Delegated to Art Design Pr
 </template>
 
 <script setup lang="ts">
-import ArtAuthLayout from '@/theme/art-design/ArtAuthLayout.vue'
+import ArtAuthLayout from '@/theme/Ark-Theme/ArtAuthLayout.vue'
 </script>
 `
 
@@ -94,15 +94,15 @@ const DARK_SCALE_SNIPPET = `        dark: {
         }`
 
 function resolveSourceThemeDir() {
-  // 模式 1：作为导出后的独立主题包运行（同级存在 theme/art-design）
-  const packCandidate = path.resolve(__dirname, 'theme/art-design')
+  // 模式 1：作为导出后的独立主题包运行（同级存在 theme/Ark-Theme）
+  const packCandidate = path.resolve(__dirname, 'theme/Ark-Theme')
   if (fs.existsSync(packCandidate)) return packCandidate
 
   // 模式 2：在 sub2api 仓库内的 tools/ 下运行
-  const repoCandidate = path.resolve(__dirname, '../frontend/src/theme/art-design')
+  const repoCandidate = path.resolve(__dirname, '../frontend/src/theme/Ark-Theme')
   if (fs.existsSync(repoCandidate)) return repoCandidate
 
-  throw new Error('找不到源主题目录 (theme/art-design 或 frontend/src/theme/art-design)')
+  throw new Error('找不到源主题目录 (theme/Ark-Theme 或 frontend/src/theme/Ark-Theme)')
 }
 
 function resolveDefaultTargetRoot() {
@@ -130,14 +130,14 @@ function patchMainTs(filePath) {
   let content = fs.readFileSync(filePath, 'utf8')
   let changed = false
 
-  if (!content.includes("from '@/theme/art-design'")) {
+  if (!content.includes("from '@/theme/Ark-Theme'")) {
     const importAnchor = /import\s+['"]\.\/style\.css['"]/
     if (!importAnchor.test(content)) {
       throw new Error(`main.ts 中未找到 import './style.css' 锚点，请手动检查: ${filePath}`)
     }
     content = content.replace(
       importAnchor,
-      (match) => `${match}\n// [art-theme:start]\nimport { setupArtTheme } from '@/theme/art-design'\n// [art-theme:end]`
+      (match) => `${match}\n// [Ark-Theme:start]\nimport { setupArtTheme } from '@/theme/Ark-Theme'\n// [Ark-Theme:end]`
     )
     changed = true
   }
@@ -147,7 +147,7 @@ function patchMainTs(filePath) {
     if (initAnchor.test(content)) {
       content = content.replace(
         initAnchor,
-        (match) => `${match}\n  // [art-theme:start]\n  setupArtTheme()\n  // [art-theme:end]`
+        (match) => `${match}\n  // [Ark-Theme:start]\n  setupArtTheme()\n  // [Ark-Theme:end]`
       )
     } else {
       const bootstrapAnchor = /async function bootstrap\(\)\s*\{/
@@ -156,7 +156,7 @@ function patchMainTs(filePath) {
       }
       content = content.replace(
         bootstrapAnchor,
-        (match) => `${match}\n  // [art-theme:start]\n  setupArtTheme()\n  // [art-theme:end]`
+        (match) => `${match}\n  // [Ark-Theme:start]\n  setupArtTheme()\n  // [Ark-Theme:end]`
       )
     }
     changed = true
@@ -183,12 +183,12 @@ function patchAppVue(filePath) {
       const insertPos = (lastImport.index ?? 0) + lastImport[0].length
       content =
         content.slice(0, insertPos) +
-        `\n// [art-theme:start]\nimport ArtSettingsDrawer from '@/theme/art-design/ArtSettingsDrawer.vue'\n// [art-theme:end]` +
+        `\n// [Ark-Theme:start]\nimport ArtSettingsDrawer from '@/theme/Ark-Theme/ArtSettingsDrawer.vue'\n// [Ark-Theme:end]` +
         content.slice(insertPos)
     } else {
       content =
         content.slice(0, scriptCloseIdx) +
-        `// [art-theme:start]\nimport ArtSettingsDrawer from '@/theme/art-design/ArtSettingsDrawer.vue'\n// [art-theme:end]\n` +
+        `// [Ark-Theme:start]\nimport ArtSettingsDrawer from '@/theme/Ark-Theme/ArtSettingsDrawer.vue'\n// [Ark-Theme:end]\n` +
         content.slice(scriptCloseIdx)
     }
     changed = true
@@ -201,7 +201,7 @@ function patchAppVue(filePath) {
     }
     content =
       content.slice(0, templateCloseIdx) +
-      `  <!-- [art-theme:start] -->\n  <ArtSettingsDrawer />\n  <!-- [art-theme:end] -->\n` +
+      `  <!-- [Ark-Theme:start] -->\n  <ArtSettingsDrawer />\n  <!-- [Ark-Theme:end] -->\n` +
       content.slice(templateCloseIdx)
     changed = true
   }
@@ -225,7 +225,7 @@ function patchTailwindConfig(filePath) {
   if (primaryRegex.test(content)) {
     content = content.replace(
       primaryRegex,
-      `// [art-theme:start]\n${PRIMARY_SCALE_SNIPPET.trimStart()}\n        // [art-theme:end]`
+      `// [Ark-Theme:start]\n${PRIMARY_SCALE_SNIPPET.trimStart()}\n        // [Ark-Theme:end]`
     )
     changed = true
   } else {
@@ -235,7 +235,7 @@ function patchTailwindConfig(filePath) {
   if (darkRegex.test(content)) {
     content = content.replace(
       darkRegex,
-      `// [art-theme:start]\n${DARK_SCALE_SNIPPET.trimStart()}\n        // [art-theme:end]`
+      `// [Ark-Theme:start]\n${DARK_SCALE_SNIPPET.trimStart()}\n        // [Ark-Theme:end]`
     )
     changed = true
   } else {
@@ -250,7 +250,7 @@ function patchTailwindConfig(filePath) {
 
 function patchAuthLayout(filePath) {
   const current = fs.readFileSync(filePath, 'utf8')
-  if (current.includes('[art-theme:managed]')) {
+  if (current.includes('[Ark-Theme:managed]')) {
     return false
   }
   const backupPath = filePath.replace(/\.vue$/, '.upstream.vue.bak')
@@ -272,7 +272,7 @@ function patchAppLayout(filePath) {
     }
     content = content.replace(
       headerAnchor,
-      (match) => `${match}\n      <!-- [art-theme:start] -->\n      <ArtWorkTabBar />\n      <!-- [art-theme:end] -->`
+      (match) => `${match}\n      <!-- [Ark-Theme:start] -->\n      <ArtWorkTabBar />\n      <!-- [Ark-Theme:end] -->`
     )
     changed = true
   }
@@ -281,14 +281,14 @@ function patchAppLayout(filePath) {
     throw new Error(`AppLayout.vue 模板注入失败: ${filePath}`)
   }
 
-  if (!content.includes("from '@/theme/art-design/ArtWorkTabBar.vue'")) {
+  if (!content.includes("from '@/theme/Ark-Theme/ArtWorkTabBar.vue'")) {
     const importAnchor = /import AppHeader from '\.\/AppHeader\.vue'/
     if (!importAnchor.test(content)) {
       throw new Error(`AppLayout.vue 中未找到 AppHeader import 锚点: ${filePath}`)
     }
     content = content.replace(
       importAnchor,
-      (match) => `${match}\n// [art-theme:start]\nimport ArtWorkTabBar from '@/theme/art-design/ArtWorkTabBar.vue'\n// [art-theme:end]`
+      (match) => `${match}\n// [Ark-Theme:start]\nimport ArtWorkTabBar from '@/theme/Ark-Theme/ArtWorkTabBar.vue'\n// [Ark-Theme:end]`
     )
     changed = true
   }
@@ -311,7 +311,7 @@ function patchViteConfig(filePath) {
     content = content.replace(
       importAnchor,
       (match) =>
-        `${match}\n// [art-theme:start]\nimport { artDesignOverlayPlugin } from './vite.art-theme-overlay'\n// [art-theme:end]`
+        `${match}\n// [Ark-Theme:start]\nimport { artDesignOverlayPlugin } from './vite.Ark-Theme-overlay'\n// [Ark-Theme:end]`
     )
     changed = true
   }
@@ -323,7 +323,7 @@ function patchViteConfig(filePath) {
     }
     content = content.replace(
       pluginsAnchor,
-      `plugins: [\n      // [art-theme:start]\n      artDesignOverlayPlugin(resolve(__dirname, 'src')),\n      // [art-theme:end]\n      vue(),`
+      `plugins: [\n      // [Ark-Theme:start]\n      artDesignOverlayPlugin(resolve(__dirname, 'src')),\n      // [Ark-Theme:end]\n      vue(),`
     )
     changed = true
   }
@@ -336,13 +336,13 @@ function patchViteConfig(filePath) {
 
 function patchTsconfigNode(filePath) {
   let content = fs.readFileSync(filePath, 'utf8')
-  if (content.includes('vite.art-theme-overlay.ts')) return false
+  if (content.includes('vite.Ark-Theme-overlay.ts')) return false
   if (!content.includes('"vite.config.ts"')) {
     throw new Error(`tsconfig.node.json 中未找到 "vite.config.ts": ${filePath}`)
   }
   content = content.replace(
     '"vite.config.ts"',
-    '"vite.config.ts", "vite.art-theme-overlay.ts"'
+    '"vite.config.ts", "vite.Ark-Theme-overlay.ts"'
   )
   fs.writeFileSync(filePath, content, 'utf8')
   return true
@@ -350,7 +350,7 @@ function patchTsconfigNode(filePath) {
 
 function cmdCheck(targetRoot) {
   const frontendDir = path.join(targetRoot, 'frontend')
-  const themeDir = path.join(frontendDir, 'src/theme/art-design')
+  const themeDir = path.join(frontendDir, 'src/theme/Ark-Theme')
 
   console.log(`\n🔍 检查目标项目: ${targetRoot}\n`)
   let ok = true
@@ -358,9 +358,9 @@ function cmdCheck(targetRoot) {
   for (const rel of REQUIRED_THEME_FILES) {
     const full = path.join(themeDir, rel)
     if (fs.existsSync(full)) {
-      console.log(`  [OK] 主题文件存在: src/theme/art-design/${rel}`)
+      console.log(`  [OK] 主题文件存在: src/theme/Ark-Theme/${rel}`)
     } else {
-      console.error(`  [MISSING] 缺少主题文件: src/theme/art-design/${rel}`)
+      console.error(`  [MISSING] 缺少主题文件: src/theme/Ark-Theme/${rel}`)
       ok = false
     }
   }
@@ -369,7 +369,7 @@ function cmdCheck(targetRoot) {
     {
       label: 'frontend/src/main.ts',
       file: path.join(frontendDir, 'src/main.ts'),
-      check: (s) => s.includes("from '@/theme/art-design'") && s.includes('setupArtTheme()')
+      check: (s) => s.includes("from '@/theme/Ark-Theme'") && s.includes('setupArtTheme()')
     },
     {
       label: 'frontend/src/App.vue',
@@ -387,8 +387,8 @@ function cmdCheck(targetRoot) {
       check: (s) => s.includes('ArtAuthLayout')
     },
     {
-      label: 'frontend/vite.art-theme-overlay.ts',
-      file: path.join(frontendDir, 'vite.art-theme-overlay.ts'),
+      label: 'frontend/vite.Ark-Theme-overlay.ts',
+      file: path.join(frontendDir, 'vite.Ark-Theme-overlay.ts'),
       check: (s) => s.includes('artDesignOverlayPlugin')
     },
     {
@@ -399,7 +399,7 @@ function cmdCheck(targetRoot) {
     {
       label: 'frontend/tsconfig.node.json',
       file: path.join(frontendDir, 'tsconfig.node.json'),
-      check: (s) => s.includes('vite.art-theme-overlay.ts')
+      check: (s) => s.includes('vite.Ark-Theme-overlay.ts')
     }
   ]
 
@@ -422,7 +422,7 @@ function cmdCheck(targetRoot) {
     console.log('\n✅ Art Design Pro 主题完整性校验全部通过！\n')
     process.exit(0)
   } else {
-    console.error('\n❌ 检测到缺失项，可运行 `node tools/art-theme-sync.mjs apply` 自动修复。\n')
+    console.error('\n❌ 检测到缺失项，可运行 `node tools/Ark-Theme-sync.mjs apply` 自动修复。\n')
     process.exit(1)
   }
 }
@@ -430,7 +430,7 @@ function cmdCheck(targetRoot) {
 function cmdApply(targetRoot) {
   const sourceThemeDir = resolveSourceThemeDir()
   const frontendDir = path.join(targetRoot, 'frontend')
-  const destThemeDir = path.join(frontendDir, 'src/theme/art-design')
+  const destThemeDir = path.join(frontendDir, 'src/theme/Ark-Theme')
 
   if (!fs.existsSync(path.join(frontendDir, 'package.json'))) {
     throw new Error(`目标路径不是有效的 sub2api 项目根目录（缺少 frontend/package.json）: ${targetRoot}`)
@@ -440,18 +440,18 @@ function cmdApply(targetRoot) {
 
   if (path.resolve(sourceThemeDir) !== path.resolve(destThemeDir)) {
     copyDirRecursive(sourceThemeDir, destThemeDir)
-    console.log(`  [SYNC] 已同步主题目录 -> frontend/src/theme/art-design/`)
+    console.log(`  [SYNC] 已同步主题目录 -> frontend/src/theme/Ark-Theme/`)
   } else {
     console.log(`  [SKIP] 主题目录已在原位，跳过复制`)
   }
 
-  const overlayPackSrc = path.resolve(__dirname, 'vite.art-theme-overlay.ts')
-  const overlayRepoSrc = path.resolve(__dirname, '../frontend/vite.art-theme-overlay.ts')
+  const overlayPackSrc = path.resolve(__dirname, 'vite.Ark-Theme-overlay.ts')
+  const overlayRepoSrc = path.resolve(__dirname, '../frontend/vite.Ark-Theme-overlay.ts')
   const overlaySrc = fs.existsSync(overlayPackSrc) ? overlayPackSrc : overlayRepoSrc
-  const overlayDest = path.join(frontendDir, 'vite.art-theme-overlay.ts')
+  const overlayDest = path.join(frontendDir, 'vite.Ark-Theme-overlay.ts')
   if (fs.existsSync(overlaySrc) && path.resolve(overlaySrc) !== path.resolve(overlayDest)) {
     fs.copyFileSync(overlaySrc, overlayDest)
-    console.log(`  [SYNC] 已同步 Vite 覆写插件 -> frontend/vite.art-theme-overlay.ts`)
+    console.log(`  [SYNC] 已同步 Vite 覆写插件 -> frontend/vite.Ark-Theme-overlay.ts`)
   }
 
   const results = [
@@ -482,18 +482,18 @@ function cmdApply(targetRoot) {
 
 function cmdExport(outputDir) {
   if (!outputDir) {
-    throw new Error('请指定导出目录，例如: node tools/art-theme-sync.mjs export ../sub2api-art-theme-pack')
+    throw new Error('请指定导出目录，例如: node tools/Ark-Theme-sync.mjs export ../sub2api-Ark-Theme-pack')
   }
   const resolvedOut = path.resolve(outputDir)
   const sourceThemeDir = resolveSourceThemeDir()
 
   fs.mkdirSync(resolvedOut, { recursive: true })
-  copyDirRecursive(sourceThemeDir, path.join(resolvedOut, 'theme/art-design'))
-  fs.copyFileSync(__filename, path.join(resolvedOut, 'art-theme-sync.mjs'))
+  copyDirRecursive(sourceThemeDir, path.join(resolvedOut, 'theme/Ark-Theme'))
+  fs.copyFileSync(__filename, path.join(resolvedOut, 'Ark-Theme-sync.mjs'))
 
-  const overlaySrc = path.resolve(__dirname, '../frontend/vite.art-theme-overlay.ts')
+  const overlaySrc = path.resolve(__dirname, '../frontend/vite.Ark-Theme-overlay.ts')
   if (fs.existsSync(overlaySrc)) {
-    fs.copyFileSync(overlaySrc, path.join(resolvedOut, 'vite.art-theme-overlay.ts'))
+    fs.copyFileSync(overlaySrc, path.join(resolvedOut, 'vite.Ark-Theme-overlay.ts'))
   }
 
   const guideSrc = path.join(sourceThemeDir, 'UPGRADE_GUIDE.md')
@@ -503,13 +503,13 @@ function cmdExport(outputDir) {
 
   console.log(`\n📦 已导出独立可移植主题包到: ${resolvedOut}`)
   console.log('   日后下载官方新版 sub2api 解压后，只需执行：')
-  console.log(`   node "${path.join(resolvedOut, 'art-theme-sync.mjs')}" apply /path/to/new-sub2api\n`)
+  console.log(`   node "${path.join(resolvedOut, 'Ark-Theme-sync.mjs')}" apply /path/to/new-sub2api\n`)
 }
 
 function stripMarkers(content) {
   return content
-    .replace(/\n?\/\/ \[art-theme:start\][\s\S]*?\/\/ \[art-theme:end\]/g, '')
-    .replace(/\n?\s*<!-- \[art-theme:start\] -->[\s\S]*?<!-- \[art-theme:end\] -->/g, '')
+    .replace(/\n?\/\/ \[Ark-Theme:start\][\s\S]*?\/\/ \[Ark-Theme:end\]/g, '')
+    .replace(/\n?\s*<!-- \[Ark-Theme:start\] -->[\s\S]*?<!-- \[Ark-Theme:end\] -->/g, '')
 }
 
 function cmdRestore(targetRoot) {
@@ -536,7 +536,7 @@ function cmdRestore(targetRoot) {
   }
 
   console.log('\nℹ️  提示：frontend/tailwind.config.js 如需还原请使用 git checkout 或上游原文件。')
-  console.log('ℹ️  独立主题源码目录 frontend/src/theme/art-design/ 已保留。\n')
+  console.log('ℹ️  独立主题源码目录 frontend/src/theme/Ark-Theme/ 已保留。\n')
 }
 
 const [command = 'check', arg] = process.argv.slice(2)
@@ -552,10 +552,10 @@ try {
     cmdRestore(path.resolve(arg || resolveDefaultTargetRoot()))
   } else {
     console.log(`用法:
-  node tools/art-theme-sync.mjs check [targetRoot]
-  node tools/art-theme-sync.mjs apply [targetRoot]
-  node tools/art-theme-sync.mjs export <outputPackDir>
-  node tools/art-theme-sync.mjs restore [targetRoot]`)
+  node tools/Ark-Theme-sync.mjs check [targetRoot]
+  node tools/Ark-Theme-sync.mjs apply [targetRoot]
+  node tools/Ark-Theme-sync.mjs export <outputPackDir>
+  node tools/Ark-Theme-sync.mjs restore [targetRoot]`)
     process.exit(1)
   }
 } catch (error) {

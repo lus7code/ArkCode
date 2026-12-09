@@ -7,10 +7,10 @@
 ## 一、隔离架构总览（为什么更新几乎零冲突？）
 
 全部视觉代码与升级工具均位于受 Git 追踪、不与上游冲突的独立路径：
-- `frontend/src/theme/art-design/`：完整 Art Design Pro 主题引擎、样式、图表插件、主题抽屉、分栏登录页与本指南
-- `tools/art-theme-sync.mjs`：零依赖一键校验 / 注入 / 导出 / 还原脚本
+- `frontend/src/theme/Ark-Theme/`：完整 Art Design Pro 主题引擎、样式、图表插件、主题抽屉、分栏登录页与本指南
+- `tools/Ark-Theme-sync.mjs`：零依赖一键校验 / 注入 / 导出 / 还原脚本
 
-上游文件**仅保留 6 处极简挂载点**与 1 个 `echarts` 依赖（均带 `[art-theme:start]` / `[art-theme:end]` 标记）：
+上游文件**仅保留 6 处极简挂载点**与 1 个 `echarts` 依赖（均带 `[Ark-Theme:start]` / `[Ark-Theme:end]` 标记）：
 
 | 文件 | 改动说明 | 行数 |
 | --- | --- | --- |
@@ -41,15 +41,15 @@ git reset --mixed v0.2.27
 git branch -M main
 
 # 切出长期维护的自定义主题分支，只提交皮肤、同步脚本与极简挂载点
-git checkout -b custom/art-theme
-git add frontend/src/theme/art-design tools/art-theme-sync.mjs \
+git checkout -b Ark-Theme
+git add frontend/src/theme/Ark-Theme tools/Ark-Theme-sync.mjs \
   frontend/src/main.ts frontend/src/App.vue \
   frontend/tailwind.config.js frontend/src/components/layout/AuthLayout.vue \
   frontend/vite.config.ts frontend/tsconfig.node.json \
   frontend/package.json frontend/pnpm-lock.yaml
 git commit -m "feat(theme): add non-invasive Art Design Pro theme overlay"
 ```
-> 若你还有自己的私人 Git 仓库备份，可再执行 `git remote add origin <你的仓库地址>` 并 `git push -u origin custom/art-theme`。
+> 若你还有自己的私人 Git 仓库备份，可再执行 `git remote add origin <你的仓库地址>` 并 `git push -u origin Ark-Theme`。
 
 ### 2. 日后官方发布新版本（例如 `v0.2.28` 或 `upstream/main`）时
 ```bash
@@ -57,12 +57,12 @@ git commit -m "feat(theme): add non-invasive Art Design Pro theme overlay"
 git fetch upstream --tags
 git branch -f main v0.2.28          # 或 git branch -f main upstream/main
 
-# 2) 切到 custom/art-theme 合并目标版本（推荐合并正式 Tag，最稳）
-git checkout custom/art-theme
+# 2) 切到 Ark-Theme 合并目标版本（推荐合并正式 Tag，最稳）
+git checkout Ark-Theme
 git merge v0.2.28                   # 或 git merge upstream/main
 
 # 3) 校验 6 处挂载点是否完好（若合并时某处被覆盖，apply 自动补齐）
-node tools/art-theme-sync.mjs check || node tools/art-theme-sync.mjs apply
+node tools/Ark-Theme-sync.mjs check || node tools/Ark-Theme-sync.mjs apply
 
 # 4) 重新编译前端 + 嵌入后端（Linux amd64 交叉编译）
 cd frontend && pnpm install --no-frozen-lockfile && pnpm run build
@@ -77,12 +77,12 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -tags embed -trimpath -ldflags="-
 
 ### 1. 导出独立主题包到项目外
 ```bash
-node tools/art-theme-sync.mjs export ../sub2api-art-theme-pack
+node tools/Ark-Theme-sync.mjs export ../sub2api-Ark-Theme-pack
 ```
 
 ### 2. 下载并解压新版 `sub2api` 后一键套皮
 ```bash
-node ../sub2api-art-theme-pack/art-theme-sync.mjs apply /path/to/new-sub2api
-node ../sub2api-art-theme-pack/art-theme-sync.mjs check /path/to/new-sub2api
+node ../sub2api-Ark-Theme-pack/Ark-Theme-sync.mjs apply /path/to/new-sub2api
+node ../sub2api-Ark-Theme-pack/Ark-Theme-sync.mjs check /path/to/new-sub2api
 ```
 随后按官方编译命令构建前端与后端即可。
