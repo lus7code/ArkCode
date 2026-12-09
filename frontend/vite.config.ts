@@ -3,7 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import checker from 'vite-plugin-checker'
 import { resolve } from 'path'
 // [art-theme:start]
-import { artDesignOverlayPlugin } from './src/theme/art-design/vite-overlay'
+import { artDesignOverlayPlugin } from './vite.art-theme-overlay'
 // [art-theme:end]
 
 function escapeHtml(value: string): string {

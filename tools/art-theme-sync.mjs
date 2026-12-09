@@ -26,7 +26,6 @@ const REQUIRED_THEME_FILES = [
   'tokens.css',
   'skin.css',
   'chartTheme.ts',
-  'vite-overlay.ts',
   'ArtSettingsDrawer.vue',
   'ArtAuthLayout.vue',
   'components/ArtEChart.vue',
@@ -312,7 +311,7 @@ function patchViteConfig(filePath) {
     content = content.replace(
       importAnchor,
       (match) =>
-        `${match}\n// [art-theme:start]\nimport { artDesignOverlayPlugin } from './src/theme/art-design/vite-overlay'\n// [art-theme:end]`
+        `${match}\n// [art-theme:start]\nimport { artDesignOverlayPlugin } from './vite.art-theme-overlay'\n// [art-theme:end]`
     )
     changed = true
   }
@@ -337,13 +336,13 @@ function patchViteConfig(filePath) {
 
 function patchTsconfigNode(filePath) {
   let content = fs.readFileSync(filePath, 'utf8')
-  if (content.includes('vite-overlay.ts')) return false
+  if (content.includes('vite.art-theme-overlay.ts')) return false
   if (!content.includes('"vite.config.ts"')) {
     throw new Error(`tsconfig.node.json 中未找到 "vite.config.ts": ${filePath}`)
   }
   content = content.replace(
     '"vite.config.ts"',
-    '"vite.config.ts", "src/theme/art-design/vite-overlay.ts"'
+    '"vite.config.ts", "vite.art-theme-overlay.ts"'
   )
   fs.writeFileSync(filePath, content, 'utf8')
   return true
@@ -388,6 +387,11 @@ function cmdCheck(targetRoot) {
       check: (s) => s.includes('ArtAuthLayout')
     },
     {
+      label: 'frontend/vite.art-theme-overlay.ts',
+      file: path.join(frontendDir, 'vite.art-theme-overlay.ts'),
+      check: (s) => s.includes('artDesignOverlayPlugin')
+    },
+    {
       label: 'frontend/vite.config.ts',
       file: path.join(frontendDir, 'vite.config.ts'),
       check: (s) => s.includes('artDesignOverlayPlugin')
@@ -395,7 +399,7 @@ function cmdCheck(targetRoot) {
     {
       label: 'frontend/tsconfig.node.json',
       file: path.join(frontendDir, 'tsconfig.node.json'),
-      check: (s) => s.includes('vite-overlay.ts')
+      check: (s) => s.includes('vite.art-theme-overlay.ts')
     }
   ]
 
@@ -441,6 +445,15 @@ function cmdApply(targetRoot) {
     console.log(`  [SKIP] 主题目录已在原位，跳过复制`)
   }
 
+  const overlayPackSrc = path.resolve(__dirname, 'vite.art-theme-overlay.ts')
+  const overlayRepoSrc = path.resolve(__dirname, '../frontend/vite.art-theme-overlay.ts')
+  const overlaySrc = fs.existsSync(overlayPackSrc) ? overlayPackSrc : overlayRepoSrc
+  const overlayDest = path.join(frontendDir, 'vite.art-theme-overlay.ts')
+  if (fs.existsSync(overlaySrc) && path.resolve(overlaySrc) !== path.resolve(overlayDest)) {
+    fs.copyFileSync(overlaySrc, overlayDest)
+    console.log(`  [SYNC] 已同步 Vite 覆写插件 -> frontend/vite.art-theme-overlay.ts`)
+  }
+
   const results = [
     ['frontend/src/main.ts', patchMainTs(path.join(frontendDir, 'src/main.ts'))],
     ['frontend/src/App.vue', patchAppVue(path.join(frontendDir, 'src/App.vue'))],
@@ -477,6 +490,11 @@ function cmdExport(outputDir) {
   fs.mkdirSync(resolvedOut, { recursive: true })
   copyDirRecursive(sourceThemeDir, path.join(resolvedOut, 'theme/art-design'))
   fs.copyFileSync(__filename, path.join(resolvedOut, 'art-theme-sync.mjs'))
+
+  const overlaySrc = path.resolve(__dirname, '../frontend/vite.art-theme-overlay.ts')
+  if (fs.existsSync(overlaySrc)) {
+    fs.copyFileSync(overlaySrc, path.join(resolvedOut, 'vite.art-theme-overlay.ts'))
+  }
 
   const guideSrc = path.join(sourceThemeDir, 'UPGRADE_GUIDE.md')
   if (fs.existsSync(guideSrc)) {
