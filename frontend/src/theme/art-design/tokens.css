@@ -1,0 +1,116 @@
+/**
+ * Art Design Pro Theme Overlay - Design Tokens (Light & Dark)
+ *
+ * 拉开画布与卡片层次（冷雾灰画布 #F2F4F8 + 纯白立体卡片 / 深邃黑曜石画布 #0B0D12 + 暗岩灰卡片 #151821），
+ * 让整个控制台在第一眼即呈现鲜明的 Art Design Pro 现代 SaaS 视觉质感。
+ */
+
+:root {
+  /* ==================== Theme Primary (Dynamic RGB Triplets for Tailwind) ==================== */
+  --main-color: #5d87ff;
+  --theme-color: var(--main-color);
+  --art-primary-hex: #5d87ff;
+  --art-primary-rgb: 93 135 255;
+
+  --art-primary-50: 242 245 255;
+  --art-primary-100: 229 236 255;
+  --art-primary-200: 203 217 255;
+  --art-primary-300: 168 190 255;
+  --art-primary-400: 129 161 255;
+  --art-primary-500: 93 135 255;
+  --art-primary-600: 81 118 223;
+  --art-primary-700: 70 101 191;
+  --art-primary-800: 58 84 160;
+  --art-primary-900: 47 67 128;
+  --art-primary-950: 32 45 87;
+
+  /* ==================== Art Design Pro Obsidian Dark Scale (RGB Triplets) ==================== */
+  --art-dark-50: 249 250 251;
+  --art-dark-100: 242 244 247;
+  --art-dark-200: 226 230 238;
+  --art-dark-300: 196 202 214;
+  --art-dark-400: 141 149 168;
+  --art-dark-500: 108 117 138;
+  --art-dark-600: 62 68 84;
+  --art-dark-700: 40 45 58;
+  --art-dark-800: 21 24 33;
+  --art-dark-900: 15 18 25;
+  --art-dark-950: 11 13 18;
+
+  /* ==================== Art Design Pro Semantic Status Colors ==================== */
+  --art-success: #13deb9;
+  --art-warning: #ffae1f;
+  --art-danger: #ff4d4f;
+  --art-error: #fa896b;
+  --art-secondary: #49beff;
+  --art-info: #7987a1;
+
+  /* ==================== Light Mode Gray Scale ==================== */
+  --art-color: #ffffff;
+  --art-gray-100: #f6f8fc;
+  --art-gray-200: #edf1f7;
+  --art-gray-300: #e2e7f0;
+  --art-gray-400: #d1d8e4;
+  --art-gray-500: #8e9bb4;
+  --art-gray-600: #6d7b97;
+  --art-gray-700: #46526d;
+  --art-gray-800: #2f3850;
+  --art-gray-900: #1f263b;
+
+  /* ==================== Surface & Borders (Light) ==================== */
+  --default-bg-color: #f2f4f8;
+  --default-box-color: #ffffff;
+  --art-card-border: rgba(15, 23, 42, 0.075);
+  --default-border: #dfe5ef;
+  --default-border-dashed: #d4dce8;
+  --art-hover-color: #edf1f7;
+  --art-active-color: #e8eef9;
+  --art-el-active-color: #edf1f7;
+
+  /* ==================== Layout & Shape Tokens ==================== */
+  --custom-radius: 0.75rem;
+  --art-card-shadow:
+    0 2px 12px -2px rgba(15, 23, 42, 0.05),
+    0 1px 3px 0 rgba(15, 23, 42, 0.035);
+  --art-card-shadow-hover:
+    0 12px 28px -6px rgb(var(--art-primary-500) / 0.14),
+    0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  --art-dropdown-shadow:
+    0 10px 30px -6px rgba(15, 23, 42, 0.12),
+    0 4px 12px -4px rgba(15, 23, 42, 0.06);
+}
+
+.dark {
+  --art-color: #000000;
+
+  /* ==================== Dark Mode Gray Scale ==================== */
+  --art-gray-100: #12151d;
+  --art-gray-200: #191d28;
+  --art-gray-300: #2d3345;
+  --art-gray-400: #434b63;
+  --art-gray-500: #6e7791;
+  --art-gray-600: #9099b2;
+  --art-gray-700: #b2b9cc;
+  --art-gray-800: #d1d6e3;
+  --art-gray-900: #eef1f7;
+
+  /* ==================== Surface & Borders (Dark) ==================== */
+  --default-bg-color: #0b0d12;
+  --default-box-color: #151821;
+  --art-card-border: rgba(255, 255, 255, 0.085);
+  --default-border: rgba(255, 255, 255, 0.11);
+  --default-border-dashed: #2f3548;
+  --art-hover-color: #202534;
+  --art-active-color: #242a3b;
+  --art-el-active-color: #262c3e;
+
+  --art-card-shadow:
+    0 4px 16px -2px rgba(0, 0, 0, 0.42),
+    0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --art-card-shadow-hover:
+    0 14px 32px -6px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgb(var(--art-primary-500) / 0.25);
+  --art-dropdown-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}

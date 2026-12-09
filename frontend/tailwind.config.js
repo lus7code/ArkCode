@@ -5,21 +5,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        // 主色调 - Teal/Cyan 青色系
+        // [art-theme:start]
+        // 动态主题主色（映射到 Art Design Pro CSS 变量，支持实时切换 7 套主题色）
         primary: {
-          50: '#f0fdfa',
-          100: '#ccfbf1',
-          200: '#99f6e4',
-          300: '#5eead4',
-          400: '#2dd4bf',
-          500: '#14b8a6',
-          600: '#0d9488',
-          700: '#0f766e',
-          800: '#115e59',
-          900: '#134e4a',
-          950: '#042f2e'
+          50: 'rgb(var(--art-primary-50, 242 245 255) / <alpha-value>)',
+          100: 'rgb(var(--art-primary-100, 229 236 255) / <alpha-value>)',
+          200: 'rgb(var(--art-primary-200, 203 217 255) / <alpha-value>)',
+          300: 'rgb(var(--art-primary-300, 168 190 255) / <alpha-value>)',
+          400: 'rgb(var(--art-primary-400, 129 161 255) / <alpha-value>)',
+          500: 'rgb(var(--art-primary-500, 93 135 255) / <alpha-value>)',
+          600: 'rgb(var(--art-primary-600, 81 118 223) / <alpha-value>)',
+          700: 'rgb(var(--art-primary-700, 70 101 191) / <alpha-value>)',
+          800: 'rgb(var(--art-primary-800, 58 84 160) / <alpha-value>)',
+          900: 'rgb(var(--art-primary-900, 47 67 128) / <alpha-value>)',
+          950: 'rgb(var(--art-primary-950, 32 45 87) / <alpha-value>)'
         },
-        // 辅助色 - 深蓝灰
+        // 辅助色 - 现代中性灰
         accent: {
           50: '#f8fafc',
           100: '#f1f5f9',
@@ -33,20 +34,21 @@ export default {
           900: '#0f172a',
           950: '#020617'
         },
-        // 深色模式背景
+        // 深色模式背景（映射到 Art Design Pro 深碳黑灰阶）
         dark: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#020617'
+          50: 'rgb(var(--art-dark-50, 249 250 251) / <alpha-value>)',
+          100: 'rgb(var(--art-dark-100, 242 244 245) / <alpha-value>)',
+          200: 'rgb(var(--art-dark-200, 227 227 232) / <alpha-value>)',
+          300: 'rgb(var(--art-dark-300, 199 199 209) / <alpha-value>)',
+          400: 'rgb(var(--art-dark-400, 143 143 163) / <alpha-value>)',
+          500: 'rgb(var(--art-dark-500, 115 115 140) / <alpha-value>)',
+          600: 'rgb(var(--art-dark-600, 66 66 80) / <alpha-value>)',
+          700: 'rgb(var(--art-dark-700, 42 42 52) / <alpha-value>)',
+          800: 'rgb(var(--art-dark-800, 22 22 24) / <alpha-value>)',
+          900: 'rgb(var(--art-dark-900, 17 17 20) / <alpha-value>)',
+          950: 'rgb(var(--art-dark-950, 7 7 7) / <alpha-value>)'
         }
+        // [art-theme:end]
       },
       fontFamily: {
         sans: [

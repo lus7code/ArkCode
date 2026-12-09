@@ -2,6 +2,9 @@ import { defineConfig, loadEnv, Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import checker from 'vite-plugin-checker'
 import { resolve } from 'path'
+// [art-theme:start]
+import { artDesignOverlayPlugin } from './src/theme/art-design/vite-overlay'
+// [art-theme:end]
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => ({
@@ -85,6 +88,9 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
+      // [art-theme:start]
+      artDesignOverlayPlugin(resolve(__dirname, 'src')),
+      // [art-theme:end]
       vue(),
       checker({
         vueTsc: true
@@ -129,6 +135,11 @@ export default defineConfig(({ mode }) => {
             if (id.includes('/chart.js/') || id.includes('/vue-chartjs/')) {
               return 'vendor-chart'
             }
+            // [art-theme:start]
+            if (id.includes('/echarts/') || id.includes('/zrender/')) {
+              return 'vendor-echarts'
+            }
+            // [art-theme:end]
 
             // 国际化
             if (id.includes('/vue-i18n/') || id.includes('/@intlify/')) {

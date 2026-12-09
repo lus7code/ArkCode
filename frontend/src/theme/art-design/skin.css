@@ -1,0 +1,715 @@
+/**
+ * Art Design Pro Theme Overlay - High-Impact Global Skin (v2)
+ *
+ * 完整复刻 Art Design Pro 的现代后台质感：
+ * - 雾灰画布 + 立体纯白卡片层次
+ * - Dashboard KPI 卡片自动翻转为 Art Design Pro「左大指标 + 右 50px 柔光圆角图标」布局
+ * - 侧边栏主色胶囊激活态 / 经典暗夜侧边栏 / 纯净模式
+ * - 现代卡片式数据表格、独立圆角分页器、拉高呼吸感的图表卡片与标题装饰条
+ * - 100% 保留原有路由、菜单栏结构与全部业务页面代码
+ */
+
+/* ==================== 1. Global Canvas & Typography ==================== */
+html.art-theme {
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+html.art-theme.art-color-weak {
+  filter: invert(80%);
+  -webkit-filter: invert(80%);
+}
+
+html.art-theme body {
+  background-color: var(--default-bg-color) !important;
+  color: var(--art-gray-900);
+}
+
+html.art-theme .bg-mesh-gradient {
+  background-image: none !important;
+  opacity: 0 !important;
+}
+
+/* 统一后台壳层与页面背景为雾灰/黑曜石画布，让所有纯白卡片清晰浮起 */
+html.art-theme #app > div.min-h-screen,
+html.art-theme .min-h-screen.bg-gray-50,
+html.art-theme.dark .min-h-screen.dark\:bg-dark-950 {
+  background-color: var(--default-bg-color) !important;
+}
+
+html.art-theme main {
+  padding: 1.25rem 1.25rem 2rem;
+}
+
+@media (min-width: 1024px) {
+  html.art-theme main {
+    padding: 1.35rem 1.75rem 2.25rem;
+  }
+}
+
+/* 恢复标准高度，不再减去已移除的多标签栏 */
+html.art-theme .table-page-layout:not(.mobile-mode) {
+  height: calc(100vh - 60px - 3rem) !important;
+  gap: 1rem !important;
+}
+
+/* 精致细滚动条 */
+html.art-theme ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html.art-theme ::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+}
+
+html.art-theme *:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(142, 155, 180, 0.4);
+}
+
+html.art-theme.dark *:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(144, 153, 178, 0.3);
+}
+
+/* ==================== 2. Cards & Box Modes ==================== */
+html.art-theme .card,
+html.art-theme .stat-card {
+  background-color: var(--default-box-color) !important;
+  border-radius: calc(var(--custom-radius) + 2px) !important;
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+
+html.art-theme[data-box-mode='border-mode'] .card,
+html.art-theme[data-box-mode='border-mode'] .stat-card,
+html.art-theme[data-box-mode='border-mode'] .table-scroll-container {
+  border: 1px solid var(--art-card-border) !important;
+  box-shadow: none !important;
+}
+
+html.art-theme[data-box-mode='shadow-mode'] .card,
+html.art-theme[data-box-mode='shadow-mode'] .stat-card,
+html.art-theme[data-box-mode='shadow-mode'] .table-scroll-container {
+  border: 1px solid var(--art-card-border) !important;
+  box-shadow: var(--art-card-shadow) !important;
+}
+
+html.art-theme .card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--art-primary-500) / 0.35) !important;
+  box-shadow: var(--art-card-shadow-hover) !important;
+}
+
+html.art-theme .card-header {
+  border-bottom: 1px solid var(--art-card-border) !important;
+  padding: 1rem 1.35rem;
+}
+
+html.art-theme .card-footer {
+  border-top: 1px solid var(--art-card-border) !important;
+}
+
+/* ==================== 3. Art Design Pro KPI Cards (Major Visual Upgrade) ==================== */
+/* 3A. 通用 StatCard.vue -> Art Design Pro 右侧圆角图标徽章风格 */
+html.art-theme .stat-card {
+  position: relative;
+  overflow: hidden;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 7.25rem;
+  padding: 1.25rem 1.4rem;
+}
+
+html.art-theme .stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--main-color), rgb(var(--art-primary-300)));
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+html.art-theme .stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--art-primary-500) / 0.32) !important;
+  box-shadow: var(--art-card-shadow-hover) !important;
+}
+
+html.art-theme .stat-card:hover::before {
+  opacity: 1;
+}
+
+html.art-theme .stat-icon {
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: calc(var(--custom-radius) / 1.05);
+  flex-shrink: 0;
+}
+
+html.art-theme .stat-icon-primary {
+  background-color: rgb(var(--art-primary-500) / 0.12) !important;
+  color: var(--main-color) !important;
+}
+
+html.art-theme .stat-icon-success {
+  background-color: rgba(19, 222, 185, 0.14) !important;
+  color: #0fa98d !important;
+}
+
+html.art-theme.dark .stat-icon-success {
+  color: #13deb9 !important;
+}
+
+html.art-theme .stat-icon-warning {
+  background-color: rgba(255, 174, 31, 0.14) !important;
+  color: #d98a00 !important;
+}
+
+html.art-theme.dark .stat-icon-warning {
+  color: #ffae1f !important;
+}
+
+html.art-theme .stat-icon-danger {
+  background-color: rgba(255, 77, 79, 0.13) !important;
+  color: #ff4d4f !important;
+}
+
+html.art-theme .stat-value {
+  font-size: 1.65rem;
+  line-height: 2.05rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--art-gray-900);
+}
+
+html.art-theme .stat-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--art-gray-600);
+}
+
+/* 3B. Admin & User Dashboard 原生内联 KPI 卡片（.grid > .card.p-4）直接翻转为 Art Design Pro 卡片布局！ */
+html.art-theme main .grid.lg\:grid-cols-4 > .card.p-4 {
+  position: relative;
+  overflow: hidden;
+  min-height: 7.35rem;
+  padding: 1.25rem 1.35rem !important;
+  display: flex;
+  align-items: center;
+}
+
+html.art-theme main .grid.lg\:grid-cols-4 > .card.p-4::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--main-color), var(--art-secondary));
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+html.art-theme main .grid.lg\:grid-cols-4 > .card.p-4:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--art-primary-500) / 0.32) !important;
+  box-shadow: var(--art-card-shadow-hover) !important;
+}
+
+html.art-theme main .grid.lg\:grid-cols-4 > .card.p-4:hover::before {
+  opacity: 1;
+}
+
+html.art-theme main .grid.lg\:grid-cols-4 > .card.p-4 > .flex.items-center.gap-3 {
+  width: 100%;
+  flex-direction: row-reverse !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 1rem !important;
+}
+
+html.art-theme main .grid.lg\:grid-cols-4 > .card.p-4 > .flex.items-center.gap-3 > div:first-child {
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: calc(var(--custom-radius) / 1.05) !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+html.art-theme main .grid.lg\:grid-cols-4 > .card.p-4 > .flex.items-center.gap-3 > div:last-child {
+  min-width: 0;
+  flex: 1;
+}
+
+html.art-theme main .grid.lg\:grid-cols-4 > .card.p-4 p.text-xs.font-medium {
+  font-size: 0.8125rem !important;
+  color: var(--art-gray-600) !important;
+}
+
+html.art-theme main .grid.lg\:grid-cols-4 > .card.p-4 p.text-xl.font-bold {
+  font-size: 1.625rem !important;
+  line-height: 2.05rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.35rem;
+  margin-bottom: 0.2rem;
+}
+
+/* ==================== 4. Chart Cards (Art Design Pro Breathing Room & Header) ==================== */
+html.art-theme main .card .h-48 {
+  height: 15.5rem;
+}
+
+html.art-theme main .card > h3.text-sm.font-semibold,
+html.art-theme main .card > div > h3.text-sm.font-semibold {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  color: var(--art-gray-900);
+  margin-bottom: 1.1rem;
+}
+
+html.art-theme main .card > h3.text-sm.font-semibold::before,
+html.art-theme main .card > div > h3.text-sm.font-semibold::before {
+  content: '';
+  width: 0.25rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, var(--main-color), var(--art-secondary));
+  flex-shrink: 0;
+}
+
+/* ==================== 5. Sidebar (Art Design Pro Signature Navigation) ==================== */
+html.art-theme .sidebar {
+  background-color: var(--default-box-color) !important;
+  border-right: 1px solid var(--art-card-border) !important;
+  box-shadow: 2px 0 14px rgba(15, 23, 42, 0.03) !important;
+}
+
+html.art-theme.dark .sidebar {
+  box-shadow: 2px 0 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.art-theme .sidebar-header {
+  height: 3.75rem;
+  border-bottom: 1px solid var(--art-card-border) !important;
+  padding-left: 1.125rem;
+  padding-right: 1.125rem;
+}
+
+html.art-theme .sidebar-logo {
+  border-radius: calc(var(--custom-radius) / 1.15) !important;
+  background: rgb(var(--art-primary-500) / 0.1);
+  padding: 0.2rem;
+  box-shadow: 0 4px 14px rgb(var(--art-primary-500) / 0.25) !important;
+}
+
+html.art-theme .sidebar-nav {
+  padding: 0.85rem 0.7rem;
+}
+
+html.art-theme .sidebar-section {
+  margin-bottom: 1.15rem;
+}
+
+html.art-theme .sidebar-section-title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--art-gray-500) !important;
+  margin-bottom: 0.45rem;
+}
+
+html.art-theme .sidebar-link {
+  min-height: 2.6rem;
+  border-radius: calc(var(--custom-radius) / 1.35);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--art-gray-700) !important;
+  padding: 0.55rem 0.9rem;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.15s ease;
+}
+
+html.art-theme .sidebar-link:hover {
+  background-color: var(--art-hover-color) !important;
+  color: var(--art-gray-900) !important;
+}
+
+/* Design 侧边栏风格（默认）：高辨识度 Art Design Pro 主色立体胶囊激活态 */
+html.art-theme[data-menu-theme='design'] .sidebar-link-active {
+  background: linear-gradient(135deg, var(--main-color) 0%, rgb(var(--art-primary-600)) 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -4px rgb(var(--art-primary-500) / 0.5) !important;
+}
+
+html.art-theme[data-menu-theme='design'] .sidebar-link-active:hover {
+  color: #ffffff !important;
+}
+
+/* Light 纯净风格：柔光底色 + 左侧主色指示条 */
+html.art-theme[data-menu-theme='light'] .sidebar-link-active {
+  position: relative;
+  background-color: rgb(var(--art-primary-500) / 0.11) !important;
+  color: var(--main-color) !important;
+  font-weight: 600;
+}
+
+html.art-theme.dark[data-menu-theme='light'] .sidebar-link-active {
+  background-color: rgb(var(--art-primary-500) / 0.18) !important;
+  color: rgb(var(--art-primary-300)) !important;
+}
+
+html.art-theme[data-menu-theme='light'] .sidebar-link-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 999px;
+  background-color: var(--main-color);
+}
+
+/* Dark 经典深色侧边栏（#161925） */
+html.art-theme[data-menu-theme='dark'] .sidebar {
+  background-color: #161925 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+html.art-theme[data-menu-theme='dark'] .sidebar-header {
+  border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+html.art-theme[data-menu-theme='dark'] .sidebar .sidebar-brand-title {
+  color: #f1f5f9 !important;
+}
+
+html.art-theme[data-menu-theme='dark'] .sidebar .sidebar-section-title {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+html.art-theme[data-menu-theme='dark'] .sidebar .sidebar-link {
+  color: rgba(226, 232, 240, 0.72) !important;
+}
+
+html.art-theme[data-menu-theme='dark'] .sidebar .sidebar-link:hover {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  color: #ffffff !important;
+}
+
+html.art-theme[data-menu-theme='dark'] .sidebar .sidebar-link-active {
+  background: linear-gradient(135deg, var(--main-color) 0%, rgb(var(--art-primary-600)) 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -4px rgb(var(--art-primary-500) / 0.55) !important;
+}
+
+html.art-theme[data-menu-theme='dark'] .sidebar .border-t {
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.art-theme[data-menu-theme='dark'] .sidebar .border-l {
+  border-left-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* ==================== 6. Top Header Bar ==================== */
+html.art-theme header.glass {
+  background-color: var(--default-box-color) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--art-card-border) !important;
+}
+
+html.art-theme header.glass > div {
+  height: 3.75rem;
+}
+
+html.art-theme header.glass h1 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--art-gray-900);
+}
+
+/* ==================== 7. Buttons (Art Design Pro Crisp Modern Style) ==================== */
+html.art-theme .btn {
+  border-radius: calc(var(--custom-radius) / 1.45);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.12s ease;
+}
+
+html.art-theme .btn-primary {
+  background-image: linear-gradient(135deg, var(--main-color) 0%, rgb(var(--art-primary-600)) 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px -2px rgb(var(--art-primary-500) / 0.42) !important;
+}
+
+html.art-theme .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+  box-shadow: 0 6px 16px -2px rgb(var(--art-primary-500) / 0.52) !important;
+}
+
+html.art-theme .btn-secondary {
+  background-color: var(--default-box-color) !important;
+  color: var(--art-gray-800) !important;
+  border: 1px solid var(--default-border) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+
+html.art-theme .btn-secondary:hover:not(:disabled) {
+  background-color: rgb(var(--art-primary-500) / 0.06) !important;
+  border-color: rgb(var(--art-primary-500) / 0.45) !important;
+  color: var(--main-color) !important;
+}
+
+html.art-theme .btn-ghost {
+  color: var(--art-gray-700);
+}
+
+html.art-theme .btn-ghost:hover:not(:disabled) {
+  background-color: var(--art-hover-color) !important;
+  color: var(--art-gray-900);
+}
+
+html.art-theme .btn-danger {
+  background-image: none !important;
+  background-color: var(--art-danger) !important;
+  box-shadow: 0 4px 10px -2px rgba(255, 77, 79, 0.38) !important;
+}
+
+html.art-theme .btn-danger:hover:not(:disabled) {
+  background-color: #e63e40 !important;
+}
+
+html.art-theme .btn-success {
+  background-image: none !important;
+  background-color: #10b981 !important;
+  box-shadow: 0 4px 10px -2px rgba(16, 185, 129, 0.35) !important;
+}
+
+html.art-theme .btn-warning {
+  background-image: none !important;
+  background-color: var(--art-warning) !important;
+  box-shadow: 0 4px 10px -2px rgba(255, 174, 31, 0.35) !important;
+}
+
+/* ==================== 8. Inputs, Selects, Tabs & Switches ==================== */
+html.art-theme .input {
+  border-radius: calc(var(--custom-radius) / 1.45);
+  background-color: var(--default-box-color);
+  border: 1px solid var(--default-border);
+  color: var(--art-gray-900);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease;
+}
+
+html.art-theme .input:hover:not(:disabled):not(:focus) {
+  border-color: var(--art-gray-500);
+}
+
+html.art-theme .input:focus {
+  border-color: var(--main-color) !important;
+  box-shadow: 0 0 0 3px rgb(var(--art-primary-500) / 0.16) !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+html.art-theme .tabs {
+  background-color: var(--art-gray-200) !important;
+  border-radius: calc(var(--custom-radius) / 1.3);
+  padding: 0.25rem;
+}
+
+html.art-theme .tab {
+  border-radius: calc(var(--custom-radius) / 1.65);
+  color: var(--art-gray-600);
+}
+
+html.art-theme .tab-active {
+  background-color: var(--default-box-color) !important;
+  color: var(--main-color) !important;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+html.art-theme .switch-active {
+  background-color: var(--main-color) !important;
+}
+
+html.art-theme .progress-bar {
+  background-image: linear-gradient(
+    90deg,
+    var(--main-color) 0%,
+    var(--art-secondary) 100%
+  ) !important;
+}
+
+/* ==================== 9. Tables & Modern Pill Pagination ==================== */
+html.art-theme .table-container {
+  border-radius: calc(var(--custom-radius) + 2px);
+  border-color: var(--art-card-border) !important;
+  background-color: var(--default-box-color);
+  box-shadow: var(--art-card-shadow);
+}
+
+html.art-theme .table-scroll-container {
+  background-color: var(--default-box-color) !important;
+  border-radius: calc(var(--custom-radius) + 2px) !important;
+}
+
+html.art-theme .table th,
+html.art-theme .table-wrapper thead.table-header,
+html.art-theme .table-scroll-container thead {
+  background-color: var(--art-gray-100) !important;
+}
+
+html.art-theme.dark .table th,
+html.art-theme.dark .table-wrapper thead.table-header,
+html.art-theme.dark .table-scroll-container thead {
+  background-color: #1b1f2c !important;
+}
+
+html.art-theme .table th,
+html.art-theme .table-wrapper thead th {
+  color: var(--art-gray-600) !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--art-card-border) !important;
+}
+
+html.art-theme .table-wrapper tbody.table-body {
+  background-color: var(--default-box-color) !important;
+}
+
+html.art-theme .table td,
+html.art-theme .table-wrapper tbody td {
+  border-color: var(--art-card-border) !important;
+  color: var(--art-gray-800);
+}
+
+html.art-theme .table tbody tr:hover,
+html.art-theme .table-wrapper tbody tr:hover {
+  background-color: rgb(var(--art-primary-500) / 0.045) !important;
+}
+
+/* 分页器改造为 Art Design Pro 独立圆角按钮风格 */
+html.art-theme nav[aria-label='Pagination'] {
+  gap: 0.35rem;
+  box-shadow: none !important;
+}
+
+html.art-theme nav[aria-label='Pagination'] > button {
+  margin-left: 0 !important;
+  border-radius: 0.5rem !important;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.55rem !important;
+  border-color: var(--art-card-border) !important;
+}
+
+/* ==================== 10. Dropdowns, Modals, Dialogs, Badges & Toasts ==================== */
+html.art-theme .dropdown {
+  background-color: var(--default-box-color) !important;
+  border: 1px solid var(--art-card-border) !important;
+  border-radius: calc(var(--custom-radius) - 1px) !important;
+  box-shadow: var(--art-dropdown-shadow) !important;
+  padding: 0.4rem !important;
+}
+
+html.art-theme .dropdown-item {
+  border-radius: calc(var(--custom-radius) / 2);
+  padding: 0.48rem 0.78rem;
+  color: var(--art-gray-800);
+}
+
+html.art-theme .dropdown-item:hover {
+  background-color: var(--art-el-active-color) !important;
+  color: var(--art-gray-900);
+}
+
+html.art-theme .modal-content,
+html.art-theme .dialog-container {
+  background-color: var(--default-box-color) !important;
+  border: 1px solid var(--art-card-border) !important;
+  border-radius: calc(var(--custom-radius) + 4px) !important;
+  box-shadow: var(--art-dropdown-shadow) !important;
+}
+
+html.art-theme .modal-header,
+html.art-theme .dialog-header {
+  border-bottom: 1px solid var(--art-card-border) !important;
+}
+
+html.art-theme .modal-footer,
+html.art-theme .dialog-footer {
+  border-top: 1px solid var(--art-card-border) !important;
+  background-color: var(--art-gray-100) !important;
+}
+
+html.art-theme.dark .modal-footer,
+html.art-theme.dark .dialog-footer {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+html.art-theme .badge {
+  border-radius: calc(var(--custom-radius) / 2);
+  font-weight: 500;
+}
+
+html.art-theme .badge-primary {
+  background-color: rgb(var(--art-primary-500) / 0.12) !important;
+  color: var(--main-color) !important;
+}
+
+html.art-theme.dark .badge-primary {
+  background-color: rgb(var(--art-primary-500) / 0.2) !important;
+  color: rgb(var(--art-primary-300)) !important;
+}
+
+html.art-theme .toast {
+  background-color: var(--default-box-color) !important;
+  border-radius: calc(var(--custom-radius) - 1px) !important;
+  box-shadow: var(--art-dropdown-shadow) !important;
+}
+
+/* ==================== 11. Compact Density Mode ==================== */
+html.art-theme[data-art-density='compact'] main {
+  padding: 0.9rem 1.15rem !important;
+}
+
+html.art-theme[data-art-density='compact'] .card-body {
+  padding: 1rem !important;
+}
+
+html.art-theme[data-art-density='compact'] .sidebar-link {
+  min-height: 2.2rem;
+  padding-top: 0.38rem;
+  padding-bottom: 0.38rem;
+}
+
+html.art-theme[data-art-density='compact'] .table td,
+html.art-theme[data-art-density='compact'] .table-wrapper tbody td {
+  padding-top: 0.625rem !important;
+  padding-bottom: 0.625rem !important;
+}
