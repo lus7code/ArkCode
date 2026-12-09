@@ -2,10 +2,10 @@
 
 # ArkCode · Ark-Theme
 
-**基于 Sub2API 的现代化无侵入前端主题发行分支**
+**基于 Sub2API 的现代化无侵入前端主题版本**
 
 [![Upstream](https://img.shields.io/badge/Upstream-Sub2API%20v0.2.28-5D87FF.svg)](https://github.com/Wei-Shaw/sub2api)
-[![Branch](https://img.shields.io/badge/Branch-Ark--Theme-B48DF3.svg)](https://github.com/lus7code/ArkCode/tree/Ark-Theme)
+[![Theme](https://img.shields.io/badge/Theme-Ark--Theme-B48DF3.svg)](https://github.com/lus7code/ArkCode)
 [![Vue](https://img.shields.io/badge/Vue-3.5-4FC08D.svg)](https://vuejs.org/)
 [![ECharts](https://img.shields.io/badge/ECharts-6.1-AA314D.svg)](https://echarts.apache.org/)
 [![Go](https://img.shields.io/badge/Go-1.27-00ADD8.svg)](https://go.dev/)
@@ -16,11 +16,11 @@
 
 ## 简介
 
-`Ark-Theme` 是 [ArkCode](https://github.com/lus7code/ArkCode) 基于上游 [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) 打造的长期维护主题分支：
+`ArkCode`（`main` 分支，内置 `Ark-Theme` 主题）是基于上游 [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) 打造的长期维护前端增强版：
 
 - **保留完整能力**：不改动上游后端逻辑、路由结构、权限体系与菜单层级，100% 兼容 `sub2api` 原有功能与 API。
 - **全面重塑前端体验**：吸收 Art Design Pro 现代视觉体系，结合 ECharts 6 重制落地首页、控制台仪表盘、统计卡片、数据图表与分栏登录页。
-- **无侵入架构 & 易升级**：通过 Vite 编译期组件覆写机制隔离全部定制代码，上游原始业务 `.vue` 文件零改动，配合双分支同步工作流可持续低冲突跟进上游新版本。
+- **无侵入架构 & 易升级**：通过 Vite 编译期组件覆写机制隔离全部定制代码，上游原始业务 `.vue` 文件零改动，直接通过 `upstream` 远程源即可低冲突合并上游新版本。
 
 ---
 
@@ -124,9 +124,7 @@ pnpm --dir frontend exec vitest run src/theme/Ark-Theme/__tests__/artTheme.spec.
 
 ## 上游版本同步工作流
 
-本仓库采用 **Git 双分支长期维护模型**：
-- `main`：始终与上游 `Wei-Shaw/sub2api` 官方发布版本保持完全一致（不放定制代码）。
-- `Ark-Theme`：主题定制分支，基于 `main` 演进。
+本仓库直接以 `main` 作为 `Ark-Theme` 主分支，通过只读远程源 `upstream`（`https://github.com/Wei-Shaw/sub2api.git`）同步上游官方版本标签（Git Tag），无需额外维护多余分支。
 
 ### 同步上游新版本（示例：`v0.2.29`）
 
@@ -135,18 +133,14 @@ pnpm --dir frontend exec vitest run src/theme/Ark-Theme/__tests__/artTheme.spec.
 git fetch upstream --tags
 git tag -l --sort=-v:refname | head -n 5
 
-# 2. 将本地 main 快进到目标上游版本
+# 2. 直接在 main 分支合并目标上游版本（推荐合并正式 Tag，也可合并 upstream/main）
 git checkout main
-git merge --ff-only v0.2.29
-
-# 3. 切回 Ark-Theme 并合并目标版本
-git checkout Ark-Theme
 git merge v0.2.29
 ```
 
 **常见非代码冲突一键处理**（仅当合并提示对应文件冲突时执行）：
 ```bash
-# 若 README.md 冲突，保留本分支自定义 README
+# 若 README.md 冲突，保留本仓库自定义 README
 git checkout --ours README.md
 
 # 若 frontend/pnpm-lock.yaml 冲突，采用上游锁文件后重新生成
@@ -161,12 +155,12 @@ git commit --no-edit
 
 **合并完成后校验、构建并推送：**
 ```bash
-# 4. 校验挂载点（若上游覆盖了某处挂载，自动补齐）
+# 3. 校验挂载点（若上游覆盖了某处挂载，自动补齐）
 node tools/Ark-Theme-sync.mjs check || node tools/Ark-Theme-sync.mjs apply
 
-# 5. 构建验证并同步到个人仓库
+# 4. 构建验证并同步到个人仓库
 pnpm --dir frontend run build
-git push origin main Ark-Theme
+git push origin main
 ```
 
 ### 独立导出主题包（备选方案）
